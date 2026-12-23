@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { CFG, HERO, TICKER, apiUrl, assetUrl } from "./config";
 import Bottle from "./Bottle";
 import ProductCard from "./ProductCard";
@@ -633,11 +633,20 @@ export function MsgForm() {
   );
 }
 export function Header({ cartCount, onCart }) {
-  const { count, setUi, maxDisc } = useShop(),
-    { pathname } = useLocation(),
-    displayedCount = cartCount ?? count,
-    openCart = onCart || (() => setUi((u) => ({ ...u, drawer: true }))),
-    T = TICKER;
+  const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const navItems = [
+    ["Home", "home"],
+    ["Services", "services"],
+    ["Products", "products"],
+    ["Packages", "packages"],
+    ["Training", "training"],
+    ["Projects & reviews", "projects"],
+    ["Solar calculator", "calculator"],
+    ["About", "about"],
+    ["Contact", "contact"],
+  ];
+  const T = TICKER;
   return (
     <>
       <div className="ann" aria-label="Announcements">
@@ -660,20 +669,51 @@ export function Header({ cartCount, onCart }) {
               <small>powering Nigeria's future</small>
             </span>
           </button>
-          <nav aria-label="Main navigation">
-            <button data-go="products">Products</button>
-            <button data-go="about">About</button>
-            <button data-go="contact">Contact</button>
+          <nav className="sunpeak-nav" aria-label="Main navigation">
+            {navItems.map(([label, destination]) => (
+              <button
+                key={destination}
+                data-go={destination}
+                aria-current={
+                  (destination === "home" ? "/" : `/${destination}`) === pathname
+                    ? "page"
+                    : undefined
+                }
+              >
+                {label}
+              </button>
+            ))}
           </nav>
-          <button
-            className="cartbtn sd-bag"
-            data-go="contact"
-            aria-label="Request a solar quote"
-            title="Request a solar quote"
-          >
+          <button className="cartbtn sd-bag" data-go="contact">
             Get quote
           </button>
+          <button
+            className="sunpeak-menu-toggle"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
+        {menuOpen && (
+          <nav className="sunpeak-mobile-nav" aria-label="Mobile navigation">
+            {navItems.map(([label, destination]) => (
+              <button
+                key={destination}
+                data-go={destination}
+                onClick={() => setMenuOpen(false)}
+                aria-current={
+                  (destination === "home" ? "/" : `/${destination}`) === pathname
+                    ? "page"
+                    : undefined
+                }
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+        )}
       </header>
     </>
   );
@@ -682,7 +722,7 @@ export const Footer = ({ settings: providedSettings }) => {
   const { settings: storeSettings } = useShop();
   const settings = providedSettings || storeSettings;
 
-  // Keep "Visit us" and "Payment" open on desktop, collapsible on mobile.
+  // Keep "Visit us" open on desktop, collapsible on mobile.
   // The 761px breakpoint matches the CSS.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 761px)");
@@ -744,7 +784,6 @@ export const Footer = ({ settings: providedSettings }) => {
               ✦
             </span>
             <em>Reliable power, built for tomorrow</em>
-            {/* <small>Scent Design Nigeria · Est. 1997</small> */}
           </div>
           <span className="rule" aria-hidden="true" />
         </div>

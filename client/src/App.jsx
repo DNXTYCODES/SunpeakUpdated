@@ -8,6 +8,11 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Services from "./pages/Services";
+import Packages from "./pages/Packages";
+import Training from "./pages/Training";
+import Projects from "./pages/Projects";
+import Calculator from "./pages/Calculator";
 
 // Official WhatsApp glyph (speech bubble with handset), solid fill.
 const WhatsAppIcon = ({ size = 26 }) => (
@@ -72,6 +77,11 @@ export default function App() {
       "/products": "Solar products",
       "/about": "About us",
       "/contact": "Contact",
+      "/services": "Solar services",
+      "/packages": "Solar packages",
+      "/training": "Solar training",
+      "/projects": "Projects and reviews",
+      "/calculator": "Solar calculator",
     };
     const page = pages[pathname] || "Page not found";
     const title =
@@ -152,6 +162,14 @@ export default function App() {
             />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/packages" element={<Packages settings={settings} />} />
+            <Route path="/solarpackages" element={<Packages settings={settings} />} />
+            <Route path="/training" element={<Training settings={settings} />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/calculator" element={<Calculator settings={settings} />} />
+            <Route path="/solarcalculator" element={<Calculator settings={settings} />} />
+            <Route path="/ourwork" element={<Projects />} />
             <Route path="/admin" element={<AdminRedirect />} />
             <Route
               path="*"

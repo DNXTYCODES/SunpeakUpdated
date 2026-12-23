@@ -18,7 +18,7 @@ export const CFG = {
   address:
     e.VITE_ADDRESS ||
     "27 First East Circular Road, opposite Salvation Army, before Esigie Junction, Benin, Edo, Nigeria",
-  hours: e.VITE_HOURS || "Monday-Saturday: 8:00 AM-6:00 PM",
+  hours: e.VITE_HOURS || "Monday-Saturday: 8:00 AM-6:00 PM; Sunday: emergency support only",
   mapUrl: e.VITE_MAP_URL || "https://maps.google.com/?q=27+First+East+Circular+Road+Benin+Edo",
   description: e.VITE_SITE_DESCRIPTION || "Professional solar installation, premium solar products and certified training in Benin, Nigeria.",
   social: {
@@ -37,7 +37,6 @@ export const CFG = {
 };
 export const HERO = ["/sunpeak-solar.jpg", "/sunpeak-install.jpg"];
 export const HERO_BACKGROUND = "/sunpeak-team.jpg";
-/* export const HERO_BACKGROUND = "/bgg.jpg"; */
 export const FOUNDER_IMG = "/sunpeak-ceo.jpg";
 export const TICKER = [
   "Professional solar installation in Benin and across Nigeria",

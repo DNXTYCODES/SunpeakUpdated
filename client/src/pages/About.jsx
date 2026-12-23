@@ -4,7 +4,7 @@ export default function About() {
       <div className="wrap"></div>
       <div className="banner">
         <div className="wrap">
-          <h2>About SunPeak</h2>
+          <h1>About SunPeak</h1>
           <p className="sub">Professional solar solutions for homes and businesses across Nigeria.</p>
         </div>
       </div>

@@ -24,14 +24,8 @@ export function ShopProvider({ children }) {
   });
   const retryCatalog = useCallback(async () => {
     if (!API_BASE) {
-      const fallback = [
-        { id: "solar-home", n: "Residential Solar System", c: "Residential", p: [[1, 850000]], d: "Custom home solar system with panels, battery and inverter.", col: "#c9963b", f: 1, img: "/sunpeak-solar.jpg" },
-        { id: "solar-commercial", n: "Commercial Solar System", c: "Commercial", p: [[1, 2500000]], d: "Scalable solar solution for offices, shops and businesses.", col: "#3a0f5c", f: 1, img: "/sunpeak-commercial.jpg" },
-        { id: "solar-maintenance", n: "Solar Maintenance", c: "Services", p: [[1, 75000]], d: "Inspection, diagnostics and maintenance for existing solar systems.", col: "#a63ee8", img: "/sunpeak-install.jpg" },
-        { id: "solar-training", n: "Solar Training", c: "Training", p: [[1, 150000]], d: "Hands-on training for aspiring solar installation technicians.", col: "#e8c47a", img: "/sunpeak-team.jpg" },
-      ];
-      setProducts(fallback);
-      setCategories(["Residential", "Commercial", "Services", "Training"]);
+      setProducts([]);
+      setCategories([]);
       setSettings(CFG);
       setStatus("ready");
       return;

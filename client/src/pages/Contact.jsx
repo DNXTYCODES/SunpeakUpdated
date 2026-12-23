@@ -8,7 +8,7 @@ export default function Contact() {
       <div className="wrap"></div>
       <div className="banner">
         <div className="wrap">
-          <h2>Contact SunPeak</h2>
+          <h1>Contact SunPeak</h1>
           <p className="sub">Request a solar quote or speak with our support team.</p>
         </div>
       </div>

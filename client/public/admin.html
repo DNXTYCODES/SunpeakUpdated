@@ -157,7 +157,7 @@
       </div>
       <div id="app" hidden>
         <div class="top">
-          <h1>Scent Design Admin</h1>
+          <h1>SunPeak Admin</h1>
           <span
             ><a href="/" target="_blank">View site</a>
             <button class="g" id="lo">Log out</button></span
@@ -585,7 +585,7 @@
           csv = rows.map((r) => r.map(q).join(",")).join("\r\n"),
           a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-        a.download = "scent-design-products.csv";
+        a.download = "sunpeak-products.csv";
         a.click();
         URL.revokeObjectURL(a.href);
       };

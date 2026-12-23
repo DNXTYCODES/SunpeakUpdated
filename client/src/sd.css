@@ -485,12 +485,6 @@ textarea {
   object-fit: cover;
 }
 
-.founder-visual img[src$="logo.jpg"] {
-  width: 55%;
-  height: auto;
-  object-fit: contain;
-}
-
 .founder-tag {
   position: absolute;
   right: -12px;
@@ -755,6 +749,375 @@ footer {
 .home-cta .order-strip {
   max-width: 1120px;
   margin: 0 auto 72px;
+}
+
+.sunpeak-nav {
+  max-width: 860px;
+  margin-left: auto;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.sunpeak-nav button {
+  padding: 9px 8px;
+  letter-spacing: 0.08em;
+}
+
+.sunpeak-nav button[aria-current="page"],
+.sunpeak-mobile-nav button[aria-current="page"] {
+  color: #9a6410;
+  border-color: #e8b84b;
+}
+
+.sunpeak-menu-toggle,
+.sunpeak-mobile-nav {
+  display: none;
+}
+
+.sunpeak-page {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 48px var(--pad) 72px;
+}
+
+.sunpeak-page-heading {
+  max-width: 820px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.sunpeak-page-heading h1 {
+  margin: 14px 0;
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  font-weight: 300;
+}
+
+.sunpeak-page-heading p,
+.sunpeak-page p {
+  color: #4b5563;
+  line-height: 1.8;
+}
+
+.sunpeak-package-grid,
+.sunpeak-feature-grid,
+.sunpeak-step-grid,
+.sunpeak-video-grid,
+.sunpeak-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sunpeak-package,
+.sunpeak-course,
+.sunpeak-note,
+.sunpeak-estimate {
+  border: 1px solid var(--ln);
+  padding: 24px;
+  background: #fff;
+}
+
+.sunpeak-package.is-popular {
+  border-color: #c79032;
+  box-shadow: inset 0 3px #e8b84b;
+}
+
+.sunpeak-package h2,
+.sunpeak-course h2,
+.sunpeak-feature-grid h2 {
+  margin: 12px 0 8px;
+  font-size: 1.5rem;
+}
+
+.sunpeak-price {
+  display: block;
+  margin: 18px 0;
+  color: #9a6410;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.sunpeak-package dl {
+  margin: 0 0 16px;
+}
+
+.sunpeak-package dl div {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--ln);
+}
+
+.sunpeak-package dt {
+  color: var(--mu);
+  font-size: 0.78rem;
+}
+
+.sunpeak-package dd {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.sunpeak-package ul,
+.sunpeak-course ul {
+  min-height: 130px;
+  padding-left: 20px;
+  color: #4b5563;
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.sunpeak-package .btn,
+.sunpeak-course .btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.sunpeak-note {
+  margin-top: 40px;
+  background: var(--warm);
+}
+
+.sunpeak-feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sunpeak-feature-grid .card {
+  padding: 0 0 20px;
+}
+
+.sunpeak-feature-grid .card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.sunpeak-feature-grid .card h2,
+.sunpeak-feature-grid .card p {
+  margin-right: 22px;
+  margin-left: 22px;
+}
+
+.sunpeak-process {
+  margin-top: 56px;
+}
+
+.sunpeak-process > h2,
+.sunpeak-cert h2 {
+  margin-bottom: 22px;
+  font-size: 2rem;
+}
+
+.sunpeak-step-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sunpeak-step-grid .card {
+  padding: 20px;
+}
+
+.sunpeak-video-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sunpeak-video-grid .card {
+  padding: 16px;
+}
+
+.sunpeak-video-grid video,
+.sunpeak-embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111827;
+}
+
+.sunpeak-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sunpeak-photo-grid,
+.sunpeak-price-image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.sunpeak-photo-grid img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.sunpeak-review-grid {
+  grid-template-columns: 1fr;
+}
+
+.sunpeak-review {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+  padding: 18px;
+}
+
+.sunpeak-review > img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.sunpeak-review blockquote {
+  margin: 12px 0;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.sunpeak-stars {
+  color: #bd821b;
+  letter-spacing: 0.18em;
+}
+
+.sunpeak-price-image-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sunpeak-price-image-grid img,
+.sunpeak-cert img {
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.sunpeak-cert {
+  margin-top: 56px;
+  padding: 28px;
+  background: var(--warm);
+  text-align: center;
+}
+
+.sunpeak-cert img {
+  max-width: 900px;
+  height: auto;
+  max-height: 550px;
+}
+
+.sunpeak-calculator {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.sunpeak-appliance-list,
+.sunpeak-estimate {
+  padding: 22px;
+  border: 1px solid var(--ln);
+  background: #fff;
+}
+
+.sunpeak-appliance-list h2,
+.sunpeak-estimate h2 {
+  margin-bottom: 18px;
+}
+
+.sunpeak-appliance-list label,
+.sunpeak-estimate > p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ln);
+}
+
+.sunpeak-appliance-list input {
+  width: 72px;
+  padding: 7px;
+}
+
+.sunpeak-appliance-list small {
+  color: var(--mu);
+}
+
+.sunpeak-estimate strong {
+  text-align: right;
+}
+
+.sunpeak-disclaimer {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 1050px) {
+  .sunpeak-nav {
+    gap: 0;
+  }
+
+  .sunpeak-nav button {
+    font-size: 0.58rem;
+    padding: 8px 5px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sunpeak-nav,
+  .sunpeak-nav + .cartbtn {
+    display: none;
+  }
+
+  .sunpeak-menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--ln);
+    background: #fff;
+  }
+
+  .sunpeak-mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px 16px 16px;
+  }
+
+  .sunpeak-mobile-nav button {
+    min-height: 42px;
+    border: 1px solid var(--ln);
+    background: #fff;
+    color: var(--tx);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sunpeak-package-grid,
+  .sunpeak-feature-grid,
+  .sunpeak-step-grid,
+  .sunpeak-video-grid,
+  .sunpeak-calculator {
+    grid-template-columns: 1fr;
+  }
+
+  .sunpeak-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sunpeak-price-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sunpeak-review {
+    grid-template-columns: 1fr;
+  }
+
+  .sunpeak-review > img {
+    height: 240px;
+  }
 }
 
 .sd-shop {

@@ -56,7 +56,7 @@ const SITE_DEFAULTS = {
   businessName:
     process.env.SITE_NAME ||
     process.env.VITE_BUSINESS_NAME ||
-    "Scent Design Nigeria Ltd",
+    "SunPeak Solar Services",
   email:
     process.env.SITE_EMAIL ||
     process.env.VITE_EMAIL ||
@@ -67,20 +67,20 @@ const SITE_DEFAULTS = {
   address:
     process.env.SITE_ADDRESS ||
     process.env.VITE_ADDRESS ||
-    "7 Oyesina Close, opposite 7 Ibikunle Avenue, Old Bodija, Ibadan, Nigeria",
+    "27 First East Circular Road, opposite Salvation Army, before Esigie Junction, Benin, Edo, Nigeria",
   hours: process.env.SITE_HOURS || process.env.VITE_HOURS || "",
   mapUrl:
     process.env.SITE_MAP_URL ||
     process.env.VITE_MAP_URL ||
-    "https://maps.google.com/?q=7+oyesina+close+ibadan",
+    "https://maps.google.com/?q=27+First+East+Circular+Road+Benin+Edo",
   description:
     process.env.SITE_DESCRIPTION ||
     process.env.VITE_SITE_DESCRIPTION ||
-    "Perfumes made in Ibadan since 1997.",
+    "Professional solar installation, premium solar products and certified training in Benin, Nigeria.",
   bank: {
-    name: process.env.BANK_ACCOUNT_NAME || "Scent Design Nigeria Ltd",
-    no: process.env.BANK_ACCOUNT_NUMBER || "0063962854",
-    bank: process.env.BANK_NAME || "Access Bank",
+    name: process.env.BANK_ACCOUNT_NAME || "SunPeak Solar Services",
+    no: process.env.BANK_ACCOUNT_NUMBER || "",
+    bank: process.env.BANK_NAME || "",
   },
   social: {
     Instagram: process.env.SITE_INSTAGRAM || process.env.VITE_INSTAGRAM || "",
