@@ -31,7 +31,7 @@ export default function Bottle({ color }) {
         fontFamily="serif"
         fontWeight="700"
       >
-        SDN
+        SP
       </text>
     </svg>
   );

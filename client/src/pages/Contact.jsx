@@ -1,7 +1,11 @@
+import { useState } from "react";
+import { apiUrl } from "../config";
 import { useShop } from "../store";
 
 export default function Contact() {
   const { settings } = useShop();
+  const [sending, setSending] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
 
   return (
     <>
@@ -35,13 +39,39 @@ export default function Contact() {
             <form
               onSubmit={(event) => {
                 event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                const message = `Hi SunPeak! My name is ${data.get("name")}. I need: ${data.get("service")}. ${data.get("message") || ""}`;
-                window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+                const form = event.currentTarget;
+                const data = new FormData(form);
+                setSending(true);
+                setFormMessage("");
+                fetch(apiUrl("/api/contact"), {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  credentials: "include",
+                  body: JSON.stringify({
+                    name: data.get("name"),
+                    email: data.get("email"),
+                    message: `Service requested: ${data.get("service")}\n\n${data.get("message") || ""}`,
+                  }),
+                })
+                  .then(async (response) => {
+                    const result = await response.json();
+                    if (!response.ok)
+                      throw new Error(result.error || "Could not send your message.");
+                    form.reset();
+                    setFormMessage("Thanks — your message was sent to SunPeak.");
+                  })
+                  .catch((error) => {
+                    setFormMessage(
+                      `${error.message} You can contact us directly on WhatsApp instead.`,
+                    );
+                  })
+                  .finally(() => setSending(false));
               }}
             >
               <label htmlFor="name">Full name</label>
               <input id="name" name="name" required />
+              <label htmlFor="email">Email address</label>
+              <input id="email" name="email" type="email" required />
               <label htmlFor="service">Service needed</label>
               <select id="service" name="service">
                 <option>Solar installation</option>
@@ -51,7 +81,13 @@ export default function Contact() {
               </select>
               <label htmlFor="message">Message</label>
               <textarea id="message" name="message" rows="5" />
-              <button className="btn" type="submit">Send via WhatsApp</button>
+              <button className="btn" type="submit" disabled={sending}>
+                {sending ? "Sending..." : "Send message"}
+              </button>
+              <p role="status" aria-live="polite">{formMessage}</p>
+              <a href={`https://wa.me/${settings.wa}`} target="_blank" rel="noreferrer">
+                Contact us directly on WhatsApp
+              </a>
             </form>
           </div>
         </div>

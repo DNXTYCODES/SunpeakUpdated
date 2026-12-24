@@ -1,6 +1,6 @@
 // Edit business details here (WhatsApp number in international format without +, e.g. 2348012345678)
 const e = import.meta.env;
-const apiOrigin = e.VITE_API_URL || "";
+const apiOrigin = e.VITE_API_URL || e.VITE_BACKEND_URL || "";
 export const API_BASE = apiOrigin
   ? `${/^https?:\/\//i.test(apiOrigin) ? "" : "https://"}${apiOrigin}`.replace(
       /\/+$/,

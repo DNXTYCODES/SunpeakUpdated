@@ -173,7 +173,7 @@ export function CartDrawer() {
   const place = () => {
     if (!f.n.trim() || !f.p.trim() || !f.a.trim() || !f.c.trim())
       return setErr("Please fill in your name, phone, address and city.");
-    setRef("SDN-" + Date.now().toString().slice(-6));
+    setRef("SP-" + Date.now().toString().slice(-6));
     setStep("done");
   };
   const F = (k, l, t = "text") => (

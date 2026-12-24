@@ -5,7 +5,7 @@ import {
   useState,
   useCallback,
 } from "react";
-import { apiUrl, API_BASE, CFG } from "./config";
+import { apiUrl, CFG } from "./config";
 const Ctx = createContext();
 export const useShop = () => useContext(Ctx);
 export function ShopProvider({ children }) {
@@ -17,19 +17,12 @@ export function ShopProvider({ children }) {
     [toast, setToast] = useState("");
   const [cart, setCart] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("sdn_cart") || "[]");
+      return JSON.parse(localStorage.getItem("sunpeak_cart") || "[]");
     } catch {
       return [];
     }
   });
   const retryCatalog = useCallback(async () => {
-    if (!API_BASE) {
-      setProducts([]);
-      setCategories([]);
-      setSettings(CFG);
-      setStatus("ready");
-      return;
-    }
     const controller = new AbortController(),
       timer = setTimeout(() => controller.abort(), 15000);
     setStatus("loading");
@@ -40,6 +33,7 @@ export function ShopProvider({ children }) {
       });
       if (!r.ok) throw Error("Catalog unavailable");
       const j = await r.json();
+      if (!Array.isArray(j.products)) throw Error("Catalog response is invalid");
       setProducts(j.products);
       setCategories(j.categories || [...new Set(j.products.map((p) => p.c))]);
       setSettings({
@@ -49,7 +43,8 @@ export function ShopProvider({ children }) {
         bank: { ...CFG.bank, ...j.settings?.bank },
       });
       setStatus("ready");
-    } catch {
+    } catch (error) {
+      console.error("Could not load the solar catalog:", error);
       setStatus("error");
     } finally {
       clearTimeout(timer);
@@ -73,7 +68,7 @@ export function ShopProvider({ children }) {
   }, [products, status]);
   useEffect(() => {
     try {
-      localStorage.setItem("sdn_cart", JSON.stringify(cart));
+      localStorage.setItem("sunpeak_cart", JSON.stringify(cart));
     } catch {}
   }, [cart]);
   const notify = useCallback((m) => {

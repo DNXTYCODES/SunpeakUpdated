@@ -23,7 +23,7 @@ const Product = m.model(
     },
     { timestamps: true },
   ),
-  "sdn_products",
+  "sunpeak_products",
 );
 const CatDiscount = m.model(
   "CatDiscount",
@@ -32,7 +32,7 @@ const CatDiscount = m.model(
     pct: { type: Number, required: true },
     end: String,
   }),
-  "sdn_catdiscounts",
+  "sunpeak_catdiscounts",
 );
 const Category = m.model(
   "Category",
@@ -48,7 +48,7 @@ const Category = m.model(
     },
     { timestamps: true },
   ),
-  "sdn_categories",
+  "sunpeak_categories",
 );
 const SiteSettings = m.model(
   "SiteSettings",
@@ -68,6 +68,6 @@ const SiteSettings = m.model(
     },
     { timestamps: true, minimize: false },
   ),
-  "sdn_site_settings",
+  "sunpeak_site_settings",
 );
 module.exports = { Product, CatDiscount, Category, SiteSettings };

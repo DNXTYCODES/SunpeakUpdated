@@ -13,13 +13,16 @@ const express = require("express"),
   cors = require("cors");
 const { Product, CatDiscount, Category, SiteSettings } = require("./models");
 const {
-    MONGO_URI,
     ADMIN_PASSWORD,
     JWT_SECRET,
     PORT = 5000,
     NODE_ENV,
   } = process.env,
   PROD = NODE_ENV === "production";
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI,
+  MONGO_DB_NAME = process.env.MONGO_DB_NAME || "",
+  SMTP_USER = process.env.SMTP_USER || process.env.EMAIL_USER || "",
+  SMTP_PASS = process.env.SMTP_PASS || process.env.EMAIL_PASS || "";
 const FRONTEND_ORIGINS = new Set(
   (process.env.FRONTEND_ORIGIN || "")
     .split(",")
@@ -35,7 +38,7 @@ if (
   JWT_SECRET.length < 16
 ) {
   console.error(
-    "Set MONGO_URI, ADMIN_PASSWORD (8+ chars) and JWT_SECRET (16+ chars) in server/.env",
+    "Set MONGO_URI (or MONGODB_URI), ADMIN_PASSWORD (8+ chars) and JWT_SECRET (16+ chars) in server/.env",
   );
   process.exit(1);
 }
@@ -61,14 +64,19 @@ const SITE_DEFAULTS = {
     process.env.SITE_EMAIL ||
     process.env.VITE_EMAIL ||
     process.env.CONTACT_TO ||
-    "",
-  phone: process.env.SITE_PHONE || process.env.VITE_PHONE || "",
-  wa: process.env.SITE_WHATSAPP || process.env.VITE_WHATSAPP || "",
+    "info@sunpeak.ng",
+  phone:
+    process.env.SITE_PHONE || process.env.VITE_PHONE || "+2348134553751",
+  wa:
+    process.env.SITE_WHATSAPP || process.env.VITE_WHATSAPP || "2348134553751",
   address:
     process.env.SITE_ADDRESS ||
     process.env.VITE_ADDRESS ||
     "27 First East Circular Road, opposite Salvation Army, before Esigie Junction, Benin, Edo, Nigeria",
-  hours: process.env.SITE_HOURS || process.env.VITE_HOURS || "",
+  hours:
+    process.env.SITE_HOURS ||
+    process.env.VITE_HOURS ||
+    "Monday-Saturday: 8:00 AM-6:00 PM; Sunday: emergency support only",
   mapUrl:
     process.env.SITE_MAP_URL ||
     process.env.VITE_MAP_URL ||
@@ -83,10 +91,16 @@ const SITE_DEFAULTS = {
     bank: process.env.BANK_NAME || "",
   },
   social: {
-    Instagram: process.env.SITE_INSTAGRAM || process.env.VITE_INSTAGRAM || "",
+    Instagram:
+      process.env.SITE_INSTAGRAM ||
+      process.env.VITE_INSTAGRAM ||
+      "https://instagram.com/sunpeak.ng",
     Facebook: process.env.SITE_FACEBOOK || process.env.VITE_FACEBOOK || "",
     TikTok: process.env.SITE_TIKTOK || process.env.VITE_TIKTOK || "",
-    X: process.env.SITE_X || process.env.VITE_X || "",
+    X:
+      process.env.SITE_X ||
+      process.env.VITE_X ||
+      "https://twitter.com/sunpeak_ng",
     YouTube: process.env.SITE_YOUTUBE || process.env.VITE_YOUTUBE || "",
   },
 };
@@ -121,7 +135,7 @@ app.use(
         fontSrc: ["https://fonts.gstatic.com"],
         imgSrc: ["'self'", "data:", "https://res.cloudinary.com"],
         connectSrc: ["'self'"],
-        frameSrc: ["https://www.google.com"],
+        frameSrc: ["https://www.google.com", "https://www.youtube-nocookie.com"],
         upgradeInsecureRequests: PROD ? [] : null,
       },
     },
@@ -201,7 +215,7 @@ const cookieOf = (q) =>
   );
 const auth = (q, r, n) => {
   try {
-    jwt.verify(cookieOf(q).sdn_admin, JWT_SECRET);
+    jwt.verify(cookieOf(q).sunpeak_admin, JWT_SECRET);
     n();
   } catch {
     r.status(401).json({ error: "Not logged in" });
@@ -221,7 +235,7 @@ app.post(
     if (!crypto.timingSafeEqual(h(q.body.password), h(ADMIN_PASSWORD)))
       return r.status(401).json({ error: "Wrong password" });
     r.cookie(
-      "sdn_admin",
+      "sunpeak_admin",
       jwt.sign({ a: 1 }, JWT_SECRET, { expiresIn: "12h" }),
       {
         httpOnly: true,
@@ -233,11 +247,12 @@ app.post(
   },
 );
 app.post("/api/admin/logout", (q, r) =>
-  r.clearCookie("sdn_admin").json({ ok: 1 }),
+  r.clearCookie("sunpeak_admin").json({ ok: 1 }),
 );
-app.get("/healthz", (q, r) =>
-  r.json({ ok: mongoose.connection.readyState === 1 }),
-);
+app.get("/healthz", (q, r) => {
+  const connected = mongoose.connection.readyState === 1;
+  r.status(connected ? 200 : 503).json({ ok: connected });
+});
 app.get(
   "/api/catalog",
   W(async (q, r) => {
@@ -332,7 +347,7 @@ app.post(
       (await siteSettings()).email ||
       process.env.CONTACT_TO ||
       process.env.SMTP_USER;
-    if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !to)
+    if (!SMTP_USER || !SMTP_PASS || !to)
       return r.status(503).json({
         error:
           "Email delivery is not configured yet. Please contact us by phone or WhatsApp.",
@@ -343,10 +358,10 @@ app.post(
         host: process.env.SMTP_HOST || "smtp.gmail.com",
         port,
         secure: port === 465,
-        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
       });
     await transporter.sendMail({
-      from: `${name} via ${SITE_DEFAULTS.businessName} <${process.env.SMTP_USER}>`,
+      from: `${name} via ${SITE_DEFAULTS.businessName} <${SMTP_USER}>`,
       replyTo: email,
       to,
       subject: `Website message from ${name}`,
@@ -379,8 +394,8 @@ const rm = (img) => {
 const saveImg = (f) =>
   CLOUD
     ? new Promise((ok, no) =>
-        cloudinary.uploader
-          .upload_stream({ folder: "sdn-products" }, (e, x) =>
+      cloudinary.uploader
+        .upload_stream({ folder: "sunpeak-products" }, (e, x) =>
             e ? no(e) : ok({ img: x.secure_url, imgId: x.public_id }),
           )
           .end(f.buffer),
@@ -600,7 +615,7 @@ app.use((e, q, r, n) => {
   r.status(s).json({ error: s < 500 ? e.message : "Server error" });
 });
 mongoose
-  .connect(MONGO_URI)
+  .connect(MONGO_URI, MONGO_DB_NAME ? { dbName: MONGO_DB_NAME } : {})
   .then(() => {
     const s = app.listen(PORT, () => console.log("Listening on " + PORT));
     const stop = () =>
